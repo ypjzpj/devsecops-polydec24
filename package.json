@@ -9,7 +9,7 @@
     "test": "eslint ."
   },
   "dependencies": {
-    "google-translate-api-browser": "^1.0.0",
+Í
     "next": "^16.4.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",
