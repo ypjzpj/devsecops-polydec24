@@ -26,3 +26,6 @@ jobs:
 
       - name: 🧪 运行检查
         run: npm test
+
+      - name: 🔍 扫描依赖漏洞
+        run: npm audit --audit=true
