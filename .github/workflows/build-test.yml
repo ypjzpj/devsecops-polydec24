@@ -1,0 +1,28 @@
+name: Build and Test
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📦 下载仓库
+        uses: actions/checkout@v7
+
+      - name: ⚙️ 设置 Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: 📥 安装依赖
+        run: npm install
+
+      - name: 🏗️ 构建应用
+        run: npm run build
+
+      - name: 🧪 运行检查
+        run: npm test
