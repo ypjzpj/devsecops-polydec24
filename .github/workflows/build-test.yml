@@ -29,3 +29,18 @@ jobs:
 
       - name: 🔍 扫描依赖漏洞
         run: npm audit --audit=true
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📦 Check out repository
+        uses: actions/checkout@v7
+
+      - name: 🔎 Scan source code
+        uses: bearer/bearer-action@v2
+        with:
+          scanner: 'sast,secrets'
+          output: ${{ runner.temp }}/bearer-report.txt
+
+      - name: 📋 Show scan report
+        if: ${{ always() }}
+        run: cat "$RUNNER_TEMP/bearer-report.txt"
